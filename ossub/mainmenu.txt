@@ -1,0 +1,73 @@
+#!/bin/bash
+
+while true
+do
+echo "================================="
+echo " INTEGRATED OS LAB SIMULATOR"
+echo "================================="
+echo "1 Process Scheduling"
+echo "2 Memory Management"
+echo "3 Page Replacement"
+echo "4 Disk Scheduling"
+echo "5 Exit"
+
+read -p "Enter Choice: " ch
+
+case $ch in
+
+1)
+echo "1 FCFS"
+echo "2 SJF"
+echo "3 Round Robin"
+read -p "Enter choice: " p
+
+case $p in
+1) gcc process/fcfs.c -o fcfs
+   ./fcfs ;;
+2) gcc process/sjf.c -o sjf
+   ./sjf ;;
+3) gcc process/roundrobin.c -o rr
+   ./rr ;;
+esac
+;;
+
+2)
+echo "1 First Fit"
+echo "2 Best Fit"
+echo "3 Worst Fit"
+read -p "Enter choice: " m
+
+case $m in
+1) gcc memory/firstfit.c -o first
+   ./first ;;
+2) gcc memory/bestfit.c -o best
+   ./best ;;
+3) gcc memory/worstfit.c -o worst
+   ./worst ;;
+esac
+;;
+
+3)
+echo "1 FIFO"
+echo "2 LRU"
+read -p "Enter choice: " pg
+
+case $pg in
+1) gcc page/fifo.c -o fifo
+   ./fifo ;;
+2) gcc page/lru.c -o lru
+   ./lru ;;
+esac
+;;
+
+4)
+gcc disk/fcfs_disk.c -o disk
+./disk
+;;
+
+5)
+exit
+;;
+
+esac
+done

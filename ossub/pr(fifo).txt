@@ -1,0 +1,33 @@
+#include<stdio.h>
+
+int main()
+{
+int f[10],p[20],i,j,n,frames=3,k=0,flag, faults=0;
+
+printf("Enter number of pages: ");
+scanf("%d",&n);
+
+for(i=0;i<n;i++)
+scanf("%d",&p[i]);
+
+for(i=0;i<frames;i++)
+f[i]=-1;
+
+for(i=0;i<n;i++)
+{
+flag=0;
+
+for(j=0;j<frames;j++)
+if(f[j]==p[i])
+flag=1;
+
+if(flag==0)
+{
+f[k]=p[i];
+k=(k+1)%frames;
+faults++;
+}
+}
+
+printf("Page faults = %d",faults);
+}
