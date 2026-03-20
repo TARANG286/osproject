@@ -1,0 +1,35 @@
+#include <stdio.h>
+
+struct process {
+    int id, burst;
+    float vruntime;
+};
+
+int main() {
+    int n, i, j;
+    struct process p[10], temp;
+
+    printf("Enter number of processes: ");
+    scanf("%d", &n);
+
+    for(i=0;i<n;i++){
+        printf("Enter burst time: ");
+        scanf("%d",&p[i].burst);
+        p[i].id=i+1;
+        p[i].vruntime=0;
+    }
+
+    // simulate scheduling
+    for(i=0;i<n;i++){
+        for(j=i+1;j<n;j++){
+            if(p[i].vruntime > p[j].vruntime){
+                temp=p[i];
+                p[i]=p[j];
+                p[j]=temp;
+            }
+        }
+
+        printf("Running P%d\n",p[i].id);
+        p[i].vruntime += p[i].burst;
+    }
+}

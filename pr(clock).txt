@@ -1,0 +1,41 @@
+#include <stdio.h>
+
+int main(){
+    int frames[3], use[3]={0};
+    int pages[20], n, i, pointer=0, faults=0;
+
+    printf("Enter number of pages: ");
+    scanf("%d",&n);
+
+    for(i=0;i<n;i++)
+        scanf("%d",&pages[i]);
+
+    for(i=0;i<3;i++)
+        frames[i]=-1;
+
+    for(i=0;i<n;i++){
+        int found=0;
+
+        for(int j=0;j<3;j++){
+            if(frames[j]==pages[i]){
+                use[j]=1;
+                found=1;
+                break;
+            }
+        }
+
+        if(!found){
+            while(use[pointer]==1){
+                use[pointer]=0;
+                pointer=(pointer+1)%3;
+            }
+
+            frames[pointer]=pages[i];
+            use[pointer]=1;
+            pointer=(pointer+1)%3;
+            faults++;
+        }
+    }
+
+    printf("Page faults = %d\n",faults);
+}

@@ -1,0 +1,25 @@
+#include <stdio.h>
+#include <math.h>
+
+int nextPowerOf2(int n){
+    int p=1;
+    while(p<n) p*=2;
+    return p;
+}
+
+int main(){
+    int mem, req;
+
+    printf("Enter total memory: ");
+    scanf("%d",&mem);
+
+    printf("Enter request size: ");
+    scanf("%d",&req);
+
+    int block = nextPowerOf2(req);
+
+    if(block > mem)
+        printf("Allocation failed\n");
+    else
+        printf("Allocated block size: %d\n",block);
+}
